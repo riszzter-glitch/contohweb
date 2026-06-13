@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Elektronika Pintar — Platform pembelajaran elektronika terlengkap. Pelajari elektronika dasar, analog, digital, mikrokontroler, Arduino, dan IoT dari dasar hingga mahir." />
+  <meta name="keywords" content="elektronika, arduino, IoT, tutorial elektronika, belajar elektronika, komponen elektronika, mikrokontroler" />
+  <meta name="author" content="Elektronika Pintar" />
+  <meta property="og:title" content="Elektronika Pintar — Belajar Elektronika dari Dasar hingga Mahir" />
+  <meta property="og:description" content="Platform pembelajaran elektronika terlengkap di Indonesia." />
+  <title>Elektronika Pintar — Belajar Elektronika dari Dasar hingga Mahir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" id="nav-logo-link">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+            <path d="M8 16h4l2-6 4 12 2-8 2 4 2-2h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#0077b6"/>
+                <stop offset="100%" stop-color="#00b4d8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Elektronika<span class="logo-accent">Pintar</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active" data-section="home">Beranda</a>
+        <a href="#materi" class="nav-link" data-section="materi">Materi</a>
+        <a href="#tutorial" class="nav-link" data-section="tutorial">Tutorial</a>
+        <a href="#arduino" class="nav-link" data-section="arduino">Proyek Arduino</a>
+        <a href="#komponen" class="nav-link" data-section="komponen">Komponen</a>
+        <a href="#blog" class="nav-link" data-section="blog">Blog</a>
+        <a href="#kontak" class="nav-link" data-section="kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-toggle" id="search-toggle" aria-label="Buka pencarian">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle tema">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="search-bar">
+      <div class="search-container">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Cari artikel, tutorial, komponen..." autocomplete="off" />
+        <button class="search-close" id="search-close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="circuit-animation" id="circuit-canvas-wrapper">
+          <canvas id="circuit-canvas"></canvas>
+        </div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Platform Belajar Elektronika #1 Indonesia
+        </div>
+        <h1 class="hero-title">
+          Kuasai <span class="gradient-text">Elektronika</span><br/>
+          dari Dasar hingga Mahir
+        </h1>
+        <p class="hero-subtitle">
+          Pelajari elektronika dasar, analog, digital, mikrokontroler, Arduino, dan IoT
+          dengan materi terstruktur, tutorial interaktif, dan proyek nyata.
+        </p>
+        <div class="hero-actions">
+          <a href="#materi" class="btn btn-primary" id="btn-mulai-belajar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Mulai Belajar
+          </a>
+          <a href="#tutorial" class="btn btn-outline" id="btn-lihat-tutorial">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Lihat Tutorial
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-target="250">0</span><span>+</span>
+            <span class="stat-label">Materi</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="120">0</span><span>+</span>
+            <span class="stat-label">Tutorial</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="85">0</span><span>+</span>
+            <span class="stat-label">Proyek Arduino</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="15000">0</span><span>+</span>
+            <span class="stat-label">Pelajar Aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="scroll-indicator">
+          <span>Scroll</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MATERI ==================== -->
+    <section class="section" id="materi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">📚 Materi Pembelajaran</div>
+          <h2 class="section-title">Pelajari Elektronika<br/><span class="gradient-text">Secara Terstruktur</span></h2>
+          <p class="section-desc">Materi disusun dari dasar hingga tingkat lanjut, cocok untuk pemula maupun yang sudah berpengalaman.</p>
+        </div>
+
+        <div class="category-filter" id="materi-filter">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="dasar">Dasar</button>
+          <button class="filter-btn" data-filter="analog">Analog</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+          <button class="filter-btn" data-filter="mikrokontroler">Mikrokontroler</button>
+          <button class="filter-btn" data-filter="iot">IoT</button>
+        </div>
+
+        <div class="materi-grid" id="materi-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TUTORIAL ==================== -->
+    <section class="section section-alt" id="tutorial">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">🔧 Tutorial Praktis</div>
+          <h2 class="section-title">Tutorial <span class="gradient-text">Step-by-Step</span></h2>
+          <p class="section-desc">Panduan lengkap dengan gambar, diagram, dan penjelasan mudah dipahami untuk semua level.</p>
+        </div>
+        <div class="tutorial-grid" id="tutorial-grid">
+          <!-- Cards injected by JS -->
+        </div>
+        <div class="text-center mt-48">
+          <a href="#" class="btn btn-outline" id="btn-semua-tutorial">Lihat Semua Tutorial →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARDUINO ==================== -->
+    <section class="section" id="arduino">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">⚡ Proyek Arduino</div>
+          <h2 class="section-title">Proyek <span class="gradient-text">Arduino</span> Keren</h2>
+          <p class="section-desc">Bangun proyek nyata dengan Arduino. Dari LED sederhana hingga sistem IoT yang kompleks.</p>
+        </div>
+        <div class="arduino-grid" id="arduino-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KOMPONEN ==================== -->
+    <section class="section section-alt" id="komponen">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">🔌 Komponen Elektronika</div>
+          <h2 class="section-title">Kenali <span class="gradient-text">Komponen</span> Elektronika</h2>
+          <p class="section-desc">Panduan lengkap tentang berbagai komponen elektronika, fungsi, simbol, dan cara penggunaannya.</p>
+        </div>
+        <div class="komponen-grid" id="komponen-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA BANNER ==================== -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <div class="cta-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h2>Siap Mulai Belajar Elektronika?</h2>
+            <p>Bergabung dengan 15.000+ pelajar yang sudah menguasai elektronika bersama Elektronika Pintar.</p>
+            <a href="#materi" class="btn btn-primary" id="btn-cta-bergabung">Bergabung Sekarang — Gratis!</a>
+          </div>
+          <div class="cta-circuit">
+            <svg width="300" height="200" viewBox="0 0 300 200" fill="none" opacity="0.15">
+              <path d="M10 100 H60 V40 H100" stroke="#00b4d8" stroke-width="2"/>
+              <circle cx="100" cy="40" r="6" stroke="#00b4d8" stroke-width="2"/>
+              <path d="M100 40 H160 V140 H220" stroke="#00b4d8" stroke-width="2"/>
+              <circle cx="220" cy="140" r="6" stroke="#00b4d8" stroke-width="2"/>
+              <path d="M220 140 H280 V80 H290" stroke="#00b4d8" stroke-width="2"/>
+              <rect x="60" y="60" width="20" height="40" rx="2" stroke="#00b4d8" stroke-width="2"/>
+              <rect x="160" y="100" width="20" height="40" rx="2" stroke="#00b4d8" stroke-width="2"/>
+              <path d="M30 160 V120 H80" stroke="#00b4d8" stroke-width="2"/>
+              <circle cx="80" cy="120" r="4" fill="#00b4d8"/>
+              <path d="M200 20 H240 V60" stroke="#00b4d8" stroke-width="2"/>
+              <circle cx="200" cy="20" r="4" fill="#00b4d8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOG ==================== -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">📝 Blog & Artikel</div>
+          <h2 class="section-title">Artikel <span class="gradient-text">Terbaru</span></h2>
+          <p class="section-desc">Baca artikel terbaru seputar dunia elektronika, teknologi, dan tren terkini.</p>
+        </div>
+
+        <div class="blog-search-row">
+          <div class="blog-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="blog-search-input" placeholder="Cari artikel..." />
+          </div>
+          <div class="blog-category-tabs" id="blog-tabs">
+            <button class="tab-btn active" data-tab="semua">Semua</button>
+            <button class="tab-btn" data-tab="arduino">Arduino</button>
+            <button class="tab-btn" data-tab="iot">IoT</button>
+            <button class="tab-btn" data-tab="tips">Tips & Trik</button>
+            <button class="tab-btn" data-tab="review">Review</button>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blog-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KONTAK ==================== -->
+    <section class="section section-alt" id="kontak">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">📬 Kontak</div>
+          <h2 class="section-title">Hubungi <span class="gradient-text">Kami</span></h2>
+          <p class="section-desc">Ada pertanyaan atau ingin berkolaborasi? Kami siap membantu Anda!</p>
+        </div>
+
+        <div class="kontak-layout">
+          <div class="kontak-info">
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <div>
+                <h4>Lokasi</h4>
+                <p>Jakarta, Indonesia</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📧</div>
+              <div>
+                <h4>Email</h4>
+                <p>hello@elektronikapintar.id</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">💬</div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>+62 812-3456-7890</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">⏰</div>
+              <div>
+                <h4>Jam Aktif</h4>
+                <p>Senin–Sabtu, 08.00–17.00 WIB</p>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="#" class="social-btn" id="social-youtube" aria-label="YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+              </a>
+              <a href="#" class="social-btn" id="social-instagram" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+              </a>
+              <a href="#" class="social-btn" id="social-github" aria-label="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+              <a href="#" class="social-btn" id="social-tiktok" aria-label="TikTok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="kontak-form" id="kontak-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subjek">Subjek</label>
+              <input type="text" id="subjek" name="subjek" placeholder="Subjek pesan Anda" required />
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="btn-kirim-pesan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+              Kirim Pesan
+            </button>
+            <div class="form-success" id="form-success" style="display:none">
+              ✅ Pesan Anda berhasil dikirim! Kami akan membalas dalam 1×24 jam.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo footer-logo">
+            <div class="logo-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="url(#logoGrad2)"/>
+                <path d="M8 16h4l2-6 4 12 2-8 2 4 2-2h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#0077b6"/>
+                    <stop offset="100%" stop-color="#00b4d8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">Elektronika<span class="logo-accent">Pintar</span></span>
+          </div>
+          <p>Platform pembelajaran elektronika terlengkap di Indonesia. Belajar dari dasar hingga mahir bersama komunitas yang aktif.</p>
+          <div class="newsletter">
+            <input type="email" id="newsletter-email" placeholder="Email Anda" />
+            <button id="btn-newsletter">Subscribe</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#tutorial">Tutorial</a></li>
+            <li><a href="#arduino">Proyek Arduino</a></li>
+            <li><a href="#komponen">Komponen</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="#materi">Elektronika Dasar</a></li>
+            <li><a href="#materi">Elektronika Analog</a></li>
+            <li><a href="#materi">Elektronika Digital</a></li>
+            <li><a href="#materi">Mikrokontroler</a></li>
+            <li><a href="#materi">Arduino & IoT</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Lainnya</h4>
+          <ul>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Elektronika Pintar. Dibuat dengan ❤️ untuk komunitas elektronika Indonesia.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="YouTube" id="footer-youtube">▶</a>
+          <a href="#" aria-label="Instagram" id="footer-instagram">📷</a>
+          <a href="#" aria-label="GitHub" id="footer-github">⌨</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
